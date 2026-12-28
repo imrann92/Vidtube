@@ -17,21 +17,32 @@ async function withSlot(task) {
   try { return await task(); } finally { jobs--; }
 }
 
-router.post("/info", async (req, res) => {
-  const url = ValidateUrl(req.body?.url);
-  res.json(await withSlot(async () => {
-    const file = await getSource(url);
-    const meta = await probe(file);
-    let title = url.pathname.split("/").pop() || "video";
-    try { title = decodeURIComponent(title); } catch {}
-    return {
-      title,
-      duration: meta.duration,
-      thumbnail: meta.height ? await thumbnail(file, meta.duration) : null,
-      qualities: QUALITIES.filter((q) => meta.height >= q),
-    };
-  }));
+app.post('/api/fetch', async (req, res) => { // Apne existing route ka naam hi rehne dein
+  const { url } = req.body;
+
+  try {
+    if (url.includes('youtube.com') || url.includes('youtu.be')) {
+      const videoData = await getYouTubeStreamUrl(url);
+      return res.json({
+        success: true,
+        url: videoData.streamUrl,
+        title: videoData.title,
+        thumbnail: videoData.thumbnail
+      });
+    }
+
+    // Agar YouTube link nahi hai, toh aapka purana logic yahan chalega
+    return res.json({ success: true, url: url });
+
+  } catch (error) {
+    console.error('Error fetching YouTube stream:', error.message);
+    return res.status(500).json({
+      success: false,
+      error: 'Video fetch karne mein dikkat aayi: ' + error.message
+    });
+  }
 });
+
 
 router.get("/download", async (req, res) => {
   const url = ValidateUrl(req.query.url);
