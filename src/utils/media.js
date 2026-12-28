@@ -7,7 +7,7 @@ import { promisify } from "node:util";
 import { createHash, randomUUID } from "node:crypto";
 import path from "node:path";
 import { TEMP } from "./cleanup.js";
-import { validateUrl } from "./validateUrl.js";
+import { ValidateUrl } from "./ValidateUrl.js";
 import { AppError } from "../middleware/errorHandler.js";
 
 const run = promisify(execFile);
