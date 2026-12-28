@@ -3,7 +3,7 @@ import { AppError } from "../middleware/errorHandler.js";
 const HOSTS = ["upload.wikimedia.org", "archive.org",
   ...(process.env.ALLOWED_HOSTS || "").split(",").map((h) => h.trim()).filter(Boolean)];
 
-export function validateUrl(value) {
+export function ValidateUrl(value) {
   if (typeof value !== "string" || !value || value.length > 2048)
     throw new AppError(400, "Enter a valid video URL.");
   let url;
