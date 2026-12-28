@@ -17,7 +17,7 @@ async function withSlot(task) {
 }
 
 router.post("/info", async (req, res) => {
-  const url = validateUrl(req.body?.url);
+  const url = ValidateUrl(req.body?.url);
   res.json(await withSlot(async () => {
     const file = await getSource(url);
     const meta = await probe(file);
@@ -33,7 +33,7 @@ router.post("/info", async (req, res) => {
 });
 
 router.get("/download", async (req, res) => {
-  const url = validateUrl(req.query.url);
+  const url = ValidateUrl(req.query.url);
   const { format, quality } = req.query;
   const height = Number(quality);
   if (!["mp3", "mp4"].includes(format) || (format === "mp4" && !QUALITIES.includes(height)))
