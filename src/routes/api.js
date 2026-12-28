@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { rm } from "node:fs/promises";
-import { validateUrl } from "../utils/validateUrl.js";
+import { ValidateUrl } from "../utils/ValidateUrl.js";
 import { getSource, probe, thumbnail, convert } from "../utils/media.js";
 import { AppError } from "../middleware/errorHandler.js";
 
